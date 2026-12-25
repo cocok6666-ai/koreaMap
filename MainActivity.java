@@ -3,6 +3,7 @@ import android.app.Activity;
 import android.os.Bundle;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
+import android.webkit.JavascriptInterface;
 import android.content.Intent;
 import android.net.Uri;
 import android.webkit.WebViewClient;
@@ -35,6 +36,7 @@ public class MainActivity extends Activity {
                 return false;
             }
         });
+        w.addJavascriptInterface(new Object() { @JavascriptInterface public void exit() { runOnUiThread(new Runnable() { public void run() { finish(); } }); } }, "AndroidApp");
         w.loadUrl("file:///android_asset/index.html");
         setContentView(w);
     }
